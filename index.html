@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Colonel's Last Cask</title>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400;0,600;1,400&family=Vollkorn+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#17343a;--deep:#0f262b;--straw:#f6e7bd;--ink:#26201a;--copper:#b4532a;--glow:#ffc765}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:18px/1.6 Vollkorn,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Vollkorn SC",Vollkorn,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+button,input{font:inherit}button{cursor:pointer;min-height:46px;border:0;border-radius:6px;padding:8px 18px;background:var(--copper);color:#fff;font-weight:600}
+button.quiet{background:#e5cf95;color:var(--ink)}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #1c6d7c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.scene{position:relative;color:var(--straw);text-align:center}
+.scene svg{display:block;width:100%;height:clamp(300px,42vw,440px)}
+.scene h1{position:absolute;inset:26px 16px auto;font-size:clamp(33px,6vw,54px)}
+.win{fill:#0b1c20;transition:fill .8s}.win.now{fill:#7c3d20}.win.lit{fill:var(--glow)}
+.dig{font:700 74px "Vollkorn SC",Georgia,serif;fill:#5b2411;text-anchor:middle}
+main{max-width:1120px;margin:auto;padding:0 16px 56px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) 270px;align-items:start}
+#card{background:var(--straw);border-radius:4px;padding:clamp(22px,4vw,46px);margin-top:-26px;position:relative;box-shadow:0 10px 0 var(--deep)}
+#card h2{font-size:clamp(27px,4.5vw,38px);margin:0 0 18px}#card>p,#card>ul,#card>ol{max-width:62ch}
+.step{margin:0 0 4px;color:#7a3518;font-weight:600}.story{font-style:italic}
+aside{color:var(--straw);padding-top:24px}aside h3{font-size:22px;margin-bottom:8px}aside section{margin-bottom:28px}
+aside ul{list-style:none;margin:0;padding:0}aside li{padding:5px 0;border-bottom:1px solid #3d5b60;display:flex;justify-content:space-between;gap:10px}aside li b{overflow-wrap:anywhere;text-align:right}
+.board{background:#e5cf95;color:var(--ink);padding:16px;font-size:16px;line-height:1.4}.board p{margin:6px 0}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:end}label{flex:1 1 220px;font-weight:600}
+input[type=text]{display:block;width:100%;min-height:48px;border:2px solid var(--ink);background:#fffaf0;color:var(--ink);border-radius:6px;padding:6px 12px;font-size:20px}
+#msg{min-height:1.6em;margin:12px 0 0;font-style:italic;color:#7a2a10;font-weight:600}
+table{border-collapse:collapse;width:100%;max-width:520px}th,td{text-align:left;border-bottom:1px solid #c9ad68;padding:8px 10px 8px 0}
+blockquote{margin:18px 0;padding:18px;background:#fffaf0;font-size:19px}
+.big{font-weight:600;font-size:clamp(19px,3.4vw,25px);letter-spacing:.04em;overflow-wrap:anywhere;font-variant-ligatures:none}
+.floor{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:350px}.floor button{padding:0;min-height:44px;background:#fffaf0;color:var(--ink);border-radius:2px}.floor button[aria-pressed=true]{background:#5b2411;color:#f0b48f}
+.pick{display:grid;gap:8px;max-width:600px;margin:16px 0}.pick button{text-align:left;background:#fffaf0;color:var(--ink);font-weight:400;display:flex;gap:14px;align-items:center;line-height:1.3}.pick b{font-size:22px;width:1.2em;flex:none;color:#7a3518}.pick i{margin-left:auto;font-style:normal;font-weight:600}
+.words{display:flex;flex-wrap:wrap;gap:4px;margin:18px 0}.words button{background:#fffaf0;color:var(--ink);font-weight:400;padding:4px 8px;min-height:44px}.words button[aria-pressed=true]{background:#5b2411;color:#fff}
+.cups{display:flex;gap:28px;align-items:end;margin:18px 0}.cup{text-align:center}.cup div{width:96px;border:3px solid var(--ink);border-top:0;border-radius:0 0 12px 12px;position:relative;overflow:hidden;background:#fffaf0}.cup span{position:absolute;inset:auto 0 0;background:#5fa3b0;transition:height .3s}
+.row{display:flex;flex-wrap:wrap;gap:8px}pre{font:600 21px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.35em;margin:14px 0;overflow-x:auto;background:#fffaf0;padding:14px}
+input[type=range]{width:100%;max-width:340px;accent-color:var(--copper);min-height:44px;display:block}
+@media(max-width:560px){.scene h1{font-size:min(7.6vw,38px);inset:20px 8px auto}}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}aside{padding-top:4px}}
+</style></head><body>
+<header class="scene"><h1>The Colonel's Last Cask</h1>
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A Highland distillery at night with four windows, one for each digit">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#143038"/><stop offset="1" stop-color="#3d6a6c"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#d9c79d"/><stop offset="1" stop-color="#b39c70"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h1200v420H0z"/><path fill="#f6e7bd" d="M905 62a38 38 0 1 1-34 58a40 40 0 0 0 34-58z"/>
+<path fill="#2c5559" d="M0 260Q170 130 350 230T700 190T980 220T1200 170V420H0z"/><path fill="#21464b" d="M0 320Q200 230 420 290T860 270T1200 290V420H0z"/>
+<path fill="#4b2a20" d="M350 238l28-52h444l28 52z"/><path fill="#6a3a2a" d="M350 238l28-52h222v52z"/>
+<path fill="url(#w)" d="M362 238h476v170H362z"/><path fill="#8d784f" d="M362 238h476v10H362z"/>
+<path fill="#4b2a20" d="M560 186l22-44h36l22 44z"/><path fill="#c9b488" d="M584 126h32v18h-32z"/><path fill="#4b2a20" d="M572 128l28-24 28 24z"/>
+<path fill="#8a7650" d="M866 200h34l5 208h-44z"/><path fill="#6d5c3c" d="M888 200h12l5 208h-13z"/>
+<g id="wins"></g><path fill="#0f262b" d="M0 404q300-14 600 0t600 0v16H0z"/>
+<g fill="#7a4526"><ellipse cx="300" cy="384" rx="34" ry="27"/><ellipse cx="240" cy="386" rx="32" ry="25"/><ellipse cx="270" cy="342" rx="33" ry="26"/></g><g fill="none" stroke="#d3946a" stroke-width="4"><ellipse cx="300" cy="384" rx="24" ry="18"/><ellipse cx="240" cy="386" rx="22" ry="17"/><ellipse cx="270" cy="342" rx="23" ry="17"/></g>
+</svg></header>
+<main><article id="card" aria-live="polite"></article>
+<aside><section><h3>Your notebook</h3><ul id="notes"></ul></section>
+<section class="board"><h3>On the noticeboard</h3><p><b>A short history of the house of Dewar</b></p><p>1846: John Dewar opens his wine and spirits shop in Perth.</p><p>1880: John Dewar dies, and his sons carry on the business.</p><p>1898: The family's Aberfeldy distillery begins production.</p></section></aside></main>
+<script>
+{
+const R=[{"t": "First principles", "r": 0, "pw": "HEATHER", "a": ["BARLEY"], "show": "BARLEY", "hint": "Look at how each line begins."}, {"t": "The order of things", "r": 0, "pw": "THISTLE", "a": ["MASHTUN"], "show": "MASH TUN", "hint": "The grain has to sprout first, and the cork goes in last."}, {"t": "The honest scales", "r": 0, "pw": "LANTERN", "a": ["51", "FIFTYONE", "51POUNDS", "51LBS"], "show": "51", "hint": "Turn the sack into buckets."}, {"t": "The missing key", "r": 0, "pw": "GROUSE", "a": ["CALLUM"], "show": "CALLUM", "hint": "Can Angus and Blair both be lying?"}, {"t": "The malt floor", "r": 0, "pw": "TARTAN", "a": ["8", "EIGHT"], "show": "8", "hint": "Use both words, not just one."}, {"t": "The scratched plate", "r": 1, "pw": "BAGPIPE", "a": ["COPPER", "ALLGOODSPIRITISBORNINCOPPER"], "show": "COPPER", "hint": "I becomes A."}, {"t": "Keep the heart", "r": 1, "pw": "STAG", "a": ["SWANNECK"], "show": "SWAN NECK", "hint": "What letter is at the center of BASIN?"}, {"t": "The two cups", "r": 1, "pw": "EMBER", "a": ["6", "SIX", "6MOVES", "SIXMOVES"], "show": "6", "hint": "Start with the bigger cup."}, {"t": "The stillman's sum", "r": 1, "pw": "SPORRAN", "a": ["5", "FIVE"], "show": "5", "hint": "SWAN NECK has 8 letters."}, {"t": "The warehouseman's note", "r": 2, "pw": "PIPER", "a": ["ANGELSSHARE", "ANGELSHARE", "SHARE"], "show": "THE ANGELS' SHARE", "hint": "Keep every fifth word. Then name the famous share that evaporates from a cask."}, {"t": "Broken casks", "r": 2, "pw": "CAIRN", "a": ["CHAR"], "show": "CHAR", "hint": "The last one is American."}, {"t": "The four sleepers", "r": 2, "pw": "OTTER", "a": ["PORT"], "show": "PORT", "hint": "Treat the 16 and the 15 as one block."}, {"t": "The one true cask", "r": 2, "pw": "RAVEN", "a": ["8", "EIGHT"], "show": "8", "hint": "Write SHARE, CHAR and PORT under each other."}, {"t": "The paper ribbon", "r": 3, "pw": "SALMON", "a": ["1846"], "show": "1846", "hint": "Use rows of 8. The first column reads WHATY."}, {"t": "The nose", "r": 3, "pw": "BRAMBLE", "a": ["MALT"], "show": "MALT", "hint": "Leave the hard one and guess the word."}, {"t": "The five regions", "r": 3, "pw": "HEARTH", "a": ["GLASS"], "show": "GLASS", "hint": "SLY is an island."}, {"t": "The Colonel's toast", "r": 3, "pw": "FALCON", "a": ["SLAINTE", "SLAINTEMHATH", "SLAINTEMHOR"], "show": "SLÀINTE", "hint": "It is in the second line."}, {"t": "The blender's sum", "r": 3, "pw": "SNOWDROP", "a": ["3", "THREE"], "show": "3", "hint": "The letter counts are 4, 5 and 7."}];
+const $=i=>document.getElementById(i),KEY='colonel-v1';
+const ROOMS=['The Malt Barn','The Still House','The Dunnage Warehouse','The Blending Room'],ENDS=[5,9,13,18];
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^THE/,'');
+let S={done:0,pass:0,rake:[],order:[],words:[],cups:[0,0,0]},remote=0,finished=false;
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const open=()=>Math.max(S.pass,remote);
+
+const GRID='TFNFIPVIHAELPJHRKSHAGFRKXVMQWWLRESPNUJNGCPZBXQWYPGHCCEZVJQIXVFG';
+const STEPS=[['U','The clear spirit goes into oak and waits for years'],['M','The grain is soaked, left to sprout, then dried'],['T','The wash is boiled in copper and the spirit is caught'],['A','The dried malt is cracked into rough grist'],['N','The whisky is corked and labelled'],['H','Yeast is added and the sugary liquid begins to froth'],['S','Hot water draws the sugar out of the grist']];
+const NOTE='Casks breathe slowly, lads: name them gently and listen. What leaks is never wasted. The oldest stories here blame angels who drift in and steal a wee dram nightly.'.split(' ');
+const CODE='ITT OWWL AXQZQB QA JWZV QV KWXXMZ',RIB='WEDDOIPRHAJEPSITAROWESNHTDHANHPXYINRHOEX';
+const tbl=(a,b,rows)=>`<table><thead><tr><th>${a}</th><th>${b}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`;
+
+const BODY=[
+`<p class="story">By now you have found the cage. There is a bottle of twenty-year-old Scotch inside it, and a lock with four digits between you and the cork.</p>
+<p>To whoever has the nerve,</p><p>They call me the Colonel. I ran a distillery for longer than the bottle in that cage has been alive, and I never found a soul I trusted to run it after me. So I have built a test, and I will send it to you one piece at a time.</p>
+<p>There are four rooms: the Malt Barn, the Still House, the Dunnage Warehouse and the Blending Room. Each will give up one digit, in order. Your answers go into the notebook. I waste nothing, and neither should you.</p>
+<p>Here is your first riddle. Begin where I begin, every time.</p><p>The Colonel</p>
+<blockquote>Before you touch a thing, sit down.<br>A good whisky starts long before the still.<br>Rain falls, the burn rises, and the fields turn gold.<br>Little else matters in the first hour.<br>Every sentence I write opens with a purpose.<br>You should read mine the same way.</blockquote>`,
+`<p>Barley it is. Every fool knows what whisky is made from. Fewer know what happens next, and the last apprentice dropped my instructions down the stairs.</p><p>Tap the seven steps in order, from field to bottle. Tap one again to take it back. The letters will name the great vessel where the sugar gives itself up.</p><div class="pick" id="pick"></div>`,
+`<p>My scales have never lied, though they do speak in riddles.</p><ul><li>One sack weighs the same as three buckets.</li><li>One bucket weighs the same as four scoops.</li><li>One sack and one bucket together weigh 48 pounds.</li></ul><p>Put one sack, one bucket and one scoop on the scales. How many pounds do they weigh?</p>`,
+`<p>One winter my barn key was stolen. Three maltmen stood before me, and exactly one of them told the truth.</p><ul><li><b>Angus:</b> “Blair took it.”</li><li><b>Blair:</b> “I did not take it.”</li><li><b>Callum:</b> “I did not take it.”</li></ul><p>Who had my key?</p>`,
+`<p>You caught him. He confessed that he had hidden a number under the malt, and I left it there.</p><p>Rake the floor. Tap every square whose letter appears in the grain that started all this, or in the name of the thief. Leave the rest bare, then sit back and look.</p><div class="floor" id="floor"></div><p>The number you see is your first digit.</p>`,
+`<p class="story">Heat rolls over you as the second door opens. Two great stills stand in the dark, still ticking as if someone let the fire die an hour ago. Words are scratched into the brass plate between them.</p><p>I wrote this plain, then marched every letter forward through the alphabet. March each one back by the digit you have just won.</p><p class="big" id="code"></p><label for="back">Letters marched back: <span id="bn"></span></label><input type="range" id="back" min="0" max="12" value="0"><p>The last word is your answer.</p>`,
+`<p>A distiller throws away the head of the run and the tail of the run. Only the heart is fit to keep. Treat these words the same way and keep a single letter from each.</p><p class="big">BASIN · TOWER · GRAIN · RINSE · BENCH · WHEAT · LOCAL · OAKEN</p><p>Read your hearts in order. You will find the graceful curve at the top of my still.</p>`,
+`<p>The stillman's measuring stick is broken. You have a cup that holds 5 measures, a cup that holds 3, and all the water you like.</p><p>Put exactly 4 measures in the larger cup. Every fill, every empty and every pour counts as one move.</p><div class="cups" id="cups"></div><div class="row" id="moves"></div><p>What is the <b>fewest</b> moves that will do it?</p>`,
+`<p>The stillman left his working on the wall:</p><ol><li>Count the letters in the metal my stills are made of.</li><li>Add the letters in the bird's bend at the top.</li><li>Add the moves it took to measure four.</li></ol><p>Stop there and look in the cage. If your total matches the years on my bottle, you have done well.</p><p>Now share that total equally among my four stills. What each one gets is your second digit.</p>`,
+`<p class="story">The third door is low and the floor is bare earth. Casks lie in the gloom, row upon row. It is cold in here, and very quiet. A note is nailed to the nearest cask.</p><p>My warehouseman talks too much. Your second digit tells you which of his words are worth hearing. Count along, keep only those, and answer the question they ask. You can tap a word to mark it.</p><div class="words" id="words"></div><p>Whisky makers have a famous name for it.</p>`,
+`<p>The angels take their portion every year, and I have never once been thanked.</p><p>Four casks have burst their hoops. Each once held a different drink. Put the names back together, then take the letter I ask for from each.</p>${tbl('Jumbled cask','Take letter number',[['CAN COG',1],['RYE HRS',2],['AIM DEAR',7],['BOB RUNO',4]])}<p>Read downwards. The four letters are what a cooper does to the inside of a cask with fire.</p>`,
+`<p>Four casks lie in a row from left to right. They are 15, 16, 18 and 20 years old, and the chalk has worn away.</p><ul><li>The youngest does not lie at either end.</li><li>The 16 lies immediately to the left of the youngest.</li><li>The 18 and the 20 lie side by side.</li><li>The 20 lies somewhere to the right of the 18.</li></ul><p>Put them in order. Then let A be 1, B be 2, and so on, and the ages will tell you what the casks held before my whisky.</p>`,
+`<p>Three answers have brought you here: what the angels take (their <i>portion</i>, one word), what the fire does, and what the casks once held.</p><p>Only one letter of the alphabet appears in all three. Find the cask that bears it. The other eight are lying to you.</p>${tbl('Cask','Chalked on the lid',[['A','The regions of Scotch'],['C','The strings on a guitar'],['E','The nights in a week'],['H','The thumbs on a piper'],['O','The lives of a cat'],['P','The sides of a square'],['R','Two hoops, one stacked on the other. Lay me on my side and I last forever.'],['S','The legs on a milking stool'],['T','The drams left once the Colonel has passed through']])}<p>The true cask gives you your third digit.</p>`,
+`<p class="story">The last room is warm. There is a desk, a lamp and an empty chair pulled out as if for you. A ribbon of paper runs across the blotter.</p><p>Wind the ribbon into rows, each row as long as your third digit. Then stop reading like a clerk and read down the columns, left to right. The two X's at the end are sawdust.</p><pre id="rib"></pre><label for="wide">Letters in each row: <span id="wn"></span></label><input type="range" id="wide" min="4" max="12" value="12"><p>Once you can read the question, the answer is already on your noticeboard.</p>`,
+`<p>A blender works with his nose. I cannot send you my four jars, so you must smell them in your mind.</p><ol><li>I cool the tongue and crown a julep. Plant me once and I will take the whole garden.</li><li>Marzipan is made of me. Everyone calls me a nut, but I am cousin to the peach.</li><li>I am yellow and sour, and half the drinks in the world wear a twist of me.</li><li>Boston threw me in the harbor. Britain puts the kettle on for me.</li></ol><p>The first letters, in order, spell your answer.</p>`,
+`<p>Damp got into my map of Scotland and took all the vowels. Restore the five whisky regions, then take the letter I ask for from each.</p>${tbl('What is left','Take letter number',[['HGHLND',3],['LWLND',1],['CMPBLTWN',2],['SLY',2],['SPYSD',1]])}<p>Read downwards. You will need one of these before the night is over.</p>`,
+`<p>I gave this toast every winter, and nobody ever noticed the proper Gaelic one hiding inside it. It runs across several words, so ignore the spaces.</p><blockquote>Here's to the barley and here's to the burn,<br>To casks and to barrels lain ten winters deep,<br>To those who have left us and those who return,<br>And the angels, who take what we never could keep.</blockquote><p>Find the seven-letter toast. Say it aloud before you write it down.</p>`,
+`<p>Blending is knowing what to add and what to take away.</p><ol><li>Add together the four digits of the year the shop opened.</li><li>Take away the letters in the word your nose found.</li><li>Take away the letters in the thing you drink from.</li><li>Take away the letters in the toast.</li></ol><p>What remains is the number of years the law makes a spirit wait in oak before it may call itself Scotch. It is also your last digit.</p>`];
+
+const SPECIAL={4:{ANGUS:'Angus was asleep in the barley at the time. He was always asleep in the barley.',BLAIR:'Blair gets blamed for everything. If he did it, how many of them told the truth?'},3:{48:'You forgot the scoop. My scales are honest, and I expect the same of you.'},8:{8:'That works, and it also wastes water. Try filling the other cup first.','8MOVES':'That works, and it also wastes water. Try filling the other cup first.'},12:{SHERRY:'A lovely cask, but not this one.'},14:{1898:'That was the distillery. I asked about the shop.',1880:'That was a sad year, and not the one I asked about.'}};
+const NO=['No. Pour yourself some water and think again.','I have thrown apprentices in the burn for less.','Not that. A fine whisky is not rushed, and neither is this.','No, though you said it with confidence, and I respect that.','Wrong. Read it again, slowly this time.'];let no=0;
+
+const press=(b,on)=>b.setAttribute('aria-pressed',on);
+const toggles=(id,items,list)=>{$(id).innerHTML=items.map(w=>`<button type="button">${w}</button>`).join('');[...$(id).children].forEach((b,i)=>{press(b,list.includes(i));b.onclick=()=>{const k=list.indexOf(i);k<0?list.push(i):list.splice(k,1);press(b,k<0);save()}})};
+const TOYS={
+2(){const d=()=>{$('pick').innerHTML=STEPS.map((s,i)=>{const k=S.order.indexOf(i);return`<button type="button"><b>${s[0]}</b><span>${s[1]}</span><i>${k<0?'':k+1}</i></button>`}).join('')+`<p class="big">${S.order.map(i=>STEPS[i][0]).join(' ')||'&nbsp;'}</p>`;[...$('pick').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{const k=S.order.indexOf(i);k<0?S.order.push(i):S.order.splice(k,1);save();d();$('pick').querySelectorAll('button')[i].focus()})};d()},
+5(){toggles('floor',[...GRID],S.rake)},
+6(){const d=()=>{const k=+$('back').value;$('bn').textContent=k;$('code').textContent=CODE.replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65-k+26)%26+65))};$('back').oninput=d;d()},
+8(){const names=['Fill the 5','Fill the 3','Empty the 5','Empty the 3','Pour 5 into 3','Pour 3 into 5','Start over'];$('moves').innerHTML=names.map(n=>`<button type="button" class="quiet">${n}</button>`).join('');
+ const d=()=>{const[a,b,m]=S.cups;$('cups').innerHTML=[[5,a],[3,b]].map(([z,v])=>`<div class="cup"><div style="height:${z*28}px"><span style="height:${v/z*100}%"></span></div>${v} of ${z}</div>`).join('')+`<p><b>Moves: ${m}</b>${a===4?'<br>You have your four measures.':''}</p>`};
+ [...$('moves').children].forEach((x,i)=>x.onclick=()=>{let[a,b,m]=S.cups,p;if(i===6)a=b=0,m=-1;else if(i===0)a=5;else if(i===1)b=3;else if(i===2)a=0;else if(i===3)b=0;else if(i===4)p=Math.min(a,3-b),a-=p,b+=p;else p=Math.min(b,5-a),a+=p,b-=p;S.cups=[a,b,m+1];save();d()});d()},
+10(){toggles('words',NOTE,S.words)},
+14(){const d=()=>{const w=+$('wide').value;$('wn').textContent=w;$('rib').textContent=RIB.match(new RegExp(`.{1,${w}}`,'g')).join('\n')};$('wide').oninput=d;d()}};
+
+const digit=k=>R[ENDS[k]-1].show;
+const ask=(id,label,btn)=>`<form id="f"><label for="${id}">${label}<input type="text" id="${id}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>${btn}</button></form><p id="msg" role="status"></p>`;
+function side(){
+ $('wins').innerHTML=[0,1,2,3].map(k=>{const x=392+k*108,l=S.done>=ENDS[k],now=!l&&(k===0||S.done>=ENDS[k-1]);return`<path class="win ${l?'lit':now?'now':''}" d="M${x} 392v-84a46 46 0 0 1 92 0v84z"/>${l?`<text class="dig" x="${x+46}" y="362">${digit(k)}</text>`:''}`}).join('');
+ $('notes').innerHTML=S.done?R.slice(0,S.done).map(r=>`<li><span>${r.t}</span><b>${r.show}</b></li>`).join(''):'<li>Your answers will be kept here.</li>';
+}
+function show(top){
+ side();const n=S.done+1,c=$('card');
+ if(n>18){
+  if(!finished){c.innerHTML=`<p class="step">The cage</p><h2>Four windows are lit</h2><p>You have all four digits. Set them on the lock in the order I gave them up.</p><p>When it opens, write the four digits here. I have one last letter for you.</p>${ask('ans','What opened the lock?','Read the letter')}`;
+   $('f').onsubmit=e=>{e.preventDefault();if(norm($('ans').value)==='8583'){finished=S.fin=true;save();show(1)}else $('msg').textContent='Look at the four windows, from left to right.'}}
+  else c.innerHTML=`<p class="step">The last letter</p><h2>It is yours now</h2><p>To the one holding the bottle,</p><p>So it can be done.</p><p>You read my words closely. You kept the heart and threw the rest away. You listened in the quiet and trusted your nose. That is the whole of the trade, and I could not have taught it to you.</p><p>I told you I was looking for someone to run this place after me. I should admit that I had a name in mind from the start. It was always yours.</p><p>This bottle waited twenty years for you. Do not make it wait any longer. Pour one, leave a little for the angels, and call the people who sent you here. My chair is empty, and it is the right size.</p><p>Slàinte,</p><p><b>The Colonel</b></p>`;
+ }else if(n>open()){
+  const first=n===1;
+  c.innerHTML=`<p class="step">${first?'Before you begin':ROOMS[R[n-1].r]}</p><h2>${first?'The door is locked':'The next letter is sealed'}</h2><p>${first?'Somewhere near you is a bottle in a cage. The Colonel knows you are here, and he will send word when he is ready.':ENDS.includes(S.done)?`That room is finished, and its digit is yours. The Colonel will open ${ROOMS[R[n-1].r]} when he is ready.`:`Well solved. Riddle ${n} will open when the Colonel is ready.`}</p><p>If he has sent you a password, write it here.</p>${ask('ans','Password','Break the seal')}`;
+  $('f').onsubmit=e=>{e.preventDefault();const k=R.findIndex(r=>r.pw===norm($('ans').value))+1;if(k>=n){S.pass=Math.max(S.pass,k);save();show(1)}else $('msg').textContent=k?'You have used that one already. The Colonel will send another.':'That is not a password of mine.'};
+ }else{
+  c.innerHTML=`<p class="step">${ROOMS[R[n-1].r]}, riddle ${n} of 18</p><h2>${R[n-1].t}</h2>${BODY[n-1]}${ask('ans','Your answer','Tell the Colonel')}`;TOYS[n]?.();
+  $('f').onsubmit=e=>{e.preventDefault();const v=norm($('ans').value);if(!v)return;if(R[n-1].a.includes(v)){S.done=n;save();show(1)}else{$('msg').textContent=SPECIAL[n]?.[v]||NO[no++%NO.length];$('ans').select()}};
+ }
+ if(top)$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+async function check(){try{const r=await fetch('release.json?t='+Date.now(),{cache:'no-store'}),j=await r.json(),was=S.done+1>open();remote=Math.max(0,Math.min(18,+j.open||0));if(was!==(S.done+1>open()))show()}catch{}}
+finished=!!S.fin;show();check();setInterval(check,60000);addEventListener('focus',check);
+}
+</script></body></html>
