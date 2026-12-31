@@ -60,9 +60,12 @@ const R=[{"t": "First principles", "r": 0, "pw": "HEATHER", "a": ["BARLEY"], "sh
 const $=i=>document.getElementById(i),KEY='colonel-v1';
 const ROOMS=['The Malt Barn','The Still House','The Dunnage Warehouse','The Blending Room'],ENDS=[5,9,13,18];
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^THE/,'');
-let S={done:0,pass:0,rake:[],order:[],marks:[],cups:[0,0,0]},remote=0,finished=false;
+let S={done:0,pass:0,rake:[],order:[],marks:[],cups:[0,0,0]},remote=0,finished=false,PW=[];
+try{PW=JSON.parse(localStorage.getItem('colonel-pw')||'[]')}catch{}
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const keys=i=>{const k=String(PW[i]?.password??'').split(',').map(norm).filter(Boolean);return k.length?k:[R[i].pw]};
+async function passwords(){try{const r=await fetch('passwords.json?t='+Date.now(),{cache:'no-store'}),j=await r.json();if(Array.isArray(j.passwords)){PW=j.passwords;localStorage.setItem('colonel-pw',JSON.stringify(PW))}}catch{}}
 const open=()=>Math.max(S.pass,remote);
 
 const GRID='TFNFIPVIHAELPJHRKSHAGFRKXVMQWWLRESPNUJNGCPZBXQWYPGHCCEZVJQIXVFG';
@@ -121,8 +124,8 @@ function show(top){
   else c.innerHTML=`<p class="step">The last letter</p><h2>It is yours now</h2><p>To the one holding the bottle,</p><p>So it can be done.</p><p>You read my words closely. You kept the heart and threw the rest away. You listened in the quiet and trusted your nose. That is the whole of the trade, and I could not have taught it to you.</p><p>I told you I was looking for someone to run this place after me. I should admit that I had a name in mind from the start. It was always yours.</p><p>You may have expected some dusty rarity in that cage. I have tasted those. White Label is what I poured at the end of a good day, for people whose company I wanted to keep. Pour one, leave a little for the angels, and call the people who sent you here. My chair is empty, and it is the right size.</p><p>Slàinte,</p><p><b>The Colonel</b></p>`;
  }else if(n>open()){
   const first=n===1;
-  c.innerHTML=`<p class="step">${first?'Before you begin':ROOMS[R[n-1].r]}</p><h2>${first?'The door is locked':'The next letter is sealed'}</h2><p>${first?'Somewhere near you is a bottle in a cage. The Colonel knows you are here, and he will send word when he is ready.':ENDS.includes(S.done)?`That room is finished, and its digit is yours. The Colonel will open ${ROOMS[R[n-1].r]} when he is ready.`:`Well solved. Riddle ${n} will open when the Colonel is ready.`}</p><p>If he has sent you a password, write it here.</p>${ask('ans','Password','Break the seal')}`;
-  $('f').onsubmit=e=>{e.preventDefault();const k=R.findIndex(r=>r.pw===norm($('ans').value))+1;if(k>=n){S.pass=Math.max(S.pass,k);save();show(1)}else $('msg').textContent=k?'You have used that one already. The Colonel will send another.':'That is not a password of mine.'};
+  c.innerHTML=`<p class="step">${first?'Before you begin':ROOMS[R[n-1].r]}</p><h2>${first?'The door is locked':'The next letter is sealed'}</h2><p>${first?'Somewhere near you is a bottle in a cage. The Colonel knows you are here, and he will send word when he is ready.':ENDS.includes(S.done)?`That room is finished, and its digit is yours. The Colonel will open ${ROOMS[R[n-1].r]} when he is ready.`:`Well solved. Riddle ${n} will open when the Colonel is ready.`}</p><p>The Colonel's messages lead to a password. When you have it, write it here.</p>${ask('ans','Password','Break the seal')}`;
+  $('f').onsubmit=async e=>{e.preventDefault();const v=norm($('ans').value);if(!v)return;await passwords();if(S.done+1!==n||n<=open()){show(1);return}const hit=R.map((_,i)=>keys(i).includes(v)?i+1:0).filter(Boolean),k=hit.find(x=>x>=n)||hit[0]||0;if(k>=n){S.pass=Math.max(S.pass,k);save();show(1)}else $('msg').textContent=k?'You have used that one already. The Colonel will send another.':'That is not a password of mine.'};
  }else{
   c.innerHTML=`<p class="step">${ROOMS[R[n-1].r]}, riddle ${n} of 18</p><h2>${R[n-1].t}</h2>${BODY[n-1]}${ask('ans','Your answer','Tell the Colonel')}`;TOYS[n]?.();
   $('f').onsubmit=e=>{e.preventDefault();const v=norm($('ans').value);if(!v)return;if(R[n-1].a.includes(v)){S.done=n;save();show(1)}else{$('msg').textContent=SPECIAL[n]?.[v]||NO[no++%NO.length];$('ans').select()}};
@@ -130,6 +133,6 @@ function show(top){
  if(top)$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 }
 async function check(){try{const r=await fetch('release.json?t='+Date.now(),{cache:'no-store'}),j=await r.json(),was=S.done+1>open();remote=Math.max(0,Math.min(18,+j.open||0));if(was!==(S.done+1>open()))show()}catch{}}
-finished=!!S.fin;show();check();setInterval(check,60000);addEventListener('focus',check);
+finished=!!S.fin;show();passwords();check();setInterval(check,60000);addEventListener('focus',check);
 }
 </script></body></html>
